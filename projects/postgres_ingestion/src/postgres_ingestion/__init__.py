@@ -1,0 +1,2 @@
+"""PostgreSQL CSV ingestion exercise."""
+

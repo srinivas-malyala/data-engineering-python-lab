@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "postgres-ingestion-exercise"
+version = "0.1.0"
+description = "Typed PostgreSQL DDL and transactional CSV ingestion"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["psycopg2-binary>=2.9,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<9"]
+
+[project.scripts]
+postgres-ingestion = "postgres_ingestion.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+

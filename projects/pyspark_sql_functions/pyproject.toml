@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyspark-sql-functions-exercise"
+version = "0.1.0"
+description = "Backblaze enrichment with built-in PySpark SQL functions"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pyspark>=3.5,<4"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<9"]
+
+[project.scripts]
+pyspark-sql-functions = "pyspark_sql_functions.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+

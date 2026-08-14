@@ -1,0 +1,14 @@
+services:
+  test:
+    build: .
+    image: polars-analytics
+    volumes:
+      - .:/app
+    command: python -m pytest -v
+
+  run:
+    build: .
+    image: polars-analytics
+    volumes:
+      - .:/app
+    command: python -m polars_analytics

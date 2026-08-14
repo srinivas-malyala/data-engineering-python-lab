@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data-engineering-python-lab"
+version = "0.1.0"
+description = "Repository-wide tooling for independent data engineering exercises"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = [
+    "aiohttp>=3.9,<4",
+    "beautifulsoup4>=4.12,<5",
+    "boto3>=1.34,<2",
+    "botocore>=1.34,<2",
+    "pandas>=2.2,<4",
+    "psycopg2-binary>=2.9,<3",
+    "pytest>=8,<9",
+    "requests>=2.31,<3",
+]
+
+[tool.setuptools]
+packages = []
+
+[tool.pytest.ini_options]
+addopts = ["--import-mode=importlib"]
+testpaths = [
+    "projects/concurrent_downloader/tests",
+    "projects/weather_scraper/tests",
+    "projects/commoncrawl_s3/tests",
+    "projects/json_to_csv/tests",
+    "projects/postgres_ingestion/tests",
+]
+pythonpath = [
+    "projects/concurrent_downloader/src",
+    "projects/weather_scraper/src",
+    "projects/commoncrawl_s3/src",
+    "projects/json_to_csv/src",
+    "projects/postgres_ingestion/src",
+]

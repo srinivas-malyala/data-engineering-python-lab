@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "duckdb-analytics-exercise"
+version = "0.1.0"
+description = "DuckDB electric-vehicle ingestion and analytics"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["duckdb>=1.1,<2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<9"]
+
+[project.scripts]
+duckdb-analytics = "duckdb_analytics.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+

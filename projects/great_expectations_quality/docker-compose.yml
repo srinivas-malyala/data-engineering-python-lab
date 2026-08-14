@@ -1,0 +1,14 @@
+services:
+  test:
+    build: .
+    image: great-expectations-quality
+    volumes:
+      - .:/app
+    command: python -m pytest -v
+
+  run:
+    build: .
+    image: great-expectations-quality
+    volumes:
+      - .:/app
+    command: spark-submit --master local[*] src/great_expectations_quality/main.py

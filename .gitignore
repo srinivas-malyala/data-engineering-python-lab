@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+__MACOSX/
+.DS_Store
+
+# Runtime output can contain large archives and CSV datasets.
+downloads/
+projects/postgres_ingestion/postgres-data/
+projects/pyspark_aggregations/data/extracted/
+projects/pyspark_aggregations/reports/
+projects/duckdb_analytics/*.duckdb
+projects/duckdb_analytics/*.duckdb.wal
+projects/duckdb_analytics/reports/
+projects/great_expectations_quality/results/
+projects/great_expectations_quality/gx/
+projects/great_expectations_quality/great_expectations/
